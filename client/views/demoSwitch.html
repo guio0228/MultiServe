@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo 狀態開關</title>
+    <link rel="stylesheet" href="/client/css/dark-theme.css" />
+    <style></style>
+  </head>
+  <body>
+    <div id="container">
+      <div id="controls">
+        <h1>Demo 狀態開關</h1>
+        <form id="filterForm">
+          <label for="currency">Currency：</label>
+          <input list="currencyList" id="currency" />
+          <datalist id="currencyList">
+            <option value="all"></option>
+            <option value="PHP">PHP</option>
+          </datalist>
+
+          <label for="server">Server：</label>
+          <input list="serverList" id="server" />
+          <datalist id="serverList"><option value="all"></option></datalist>
+
+          <label for="status">Demo：</label>
+          <input list="statusList" id="status" />
+          <datalist id="statusList">
+            <option value="all"></option>
+            <option>no</option>
+            <option>yes</option>
+          </datalist>
+
+          <button type="submit">搜尋</button>
+        </form>
+      </div>
+
+      <div id="results">
+        <p id="result"></p>
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Server</th>
+              <th>Demo</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <template id="demoRowTemplate">
+      <tr>
+        <td class="username"></td>
+        <td class="server"></td>
+        <td class="is_test"></td>
+        <td class="action"><button></button></td>
+      </tr>
+    </template>
+
+    <script>
+      const form = document.getElementById("filterForm");
+      const currencyInput = document.getElementById("currency");
+      const serverInput = document.getElementById("server");
+      const statusInput = document.getElementById("status");
+      const currencyList = document.getElementById("currencyList");
+      const serverList = document.getElementById("serverList");
+
+      // 初始載入 + 綁定搜尋表單
+      document.addEventListener("DOMContentLoaded", () => {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          fetchData();
+        });
+        fetchData(); // 預設載入
+      });
+
+      async function fetchData() {
+        try {
+          const currency = currencyInput.value || "all";
+          const server = serverInput.value || "all";
+          const is_test = statusInput.value || "all";
+
+          const query = new URLSearchParams({
+            currency,
+            server,
+            is_test,
+          }).toString();
+
+          const res = await fetch(`/api/demo-list?${query}`);
+
+          const data = await res.json();
+
+          const tbody = document.querySelector("#dataTable tbody");
+          const template = document.getElementById("demoRowTemplate");
+          tbody.innerHTML = "";
+
+          const currencySet = new Set();
+          const serverSet = new Set();
+
+          data.forEach(({ username, db_name, is_test, currency }) => {
+            // 塞入表格
+            const clone = template.content.cloneNode(true);
+            clone.querySelector(".username").textContent = username;
+            clone.querySelector(".server").textContent = db_name;
+            clone.querySelector(".is_test").textContent = is_test
+              ? "yes"
+              : "no";
+
+            const btn = clone.querySelector("button");
+            btn.textContent = is_test ? "關閉 Demo" : "開啟 Demo";
+            btn.onclick = async () => {
+              await toggleStatus(username, db_name, is_test);
+            };
+
+            tbody.appendChild(clone);
+
+            // 收集 datalist 值
+            if (currency) currencySet.add(currency);
+            if (db_name) serverSet.add(db_name);
+          });
+
+          renderDatalist(currencyList, currencySet);
+          renderDatalist(serverList, serverSet);
+        } catch (err) {
+          document.querySelector("#result").textContent = "❌ 無法取得資料";
+          console.error(err);
+        }
+      }
+
+      function renderDatalist(listEl, set) {
+        listEl.innerHTML = '<option value="all"></option>';
+        [...set].sort().forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item;
+          listEl.appendChild(opt);
+        });
+      }
+
+      async function toggleStatus(username, server, currentStatus) {
+        try {
+          const newStatus = currentStatus ? 0 : 1;
+          const updates = [{ username, server, is_test: newStatus }];
+          const res = await fetch("/api/update-demo-status", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ updates }),
+          });
+
+          const result = await res.json();
+          if (Array.isArray(result) && result[0]?.success) {
+            await fetchData();
+          } else {
+            alert("❌ 更新失敗: " + (result[0]?.error || "未知錯誤"));
+          }
+        } catch (err) {
+          console.error("❌ 發送更新請求失敗:", err);
+          alert("❌ 請求錯誤，請查看 console");
+        }
+      }
+    </script>
+  </body>
+</html>

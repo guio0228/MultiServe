@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist/server",
+    "sourceMap": true,
+    "rootDir": ".",                       // 重要
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "resolvePackageJsonImports": true
+  },
+  "include": ["server.ts", "src/**/*.ts", "src/types/**/*.d.ts"],
+  "exclude": ["public", "dist", "node_modules", "src/**/*.js"]
+}

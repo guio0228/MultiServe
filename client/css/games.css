@@ -1,0 +1,126 @@
+/* 暗色模式與 Flex 布局，維持人性化與不爆版 */
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+    color: #bb86fc;
+    margin: 0 0 16px;
+}
+
+/* 容器：左側功能區＋右側結果區 */
+#container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    flex: 1;
+}
+
+/* 左側功能區 */
+#controls {
+    flex: 0 0 300px;
+    /* 固定寬度，避免爆版 */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 右側結果區 */
+#results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+input[type="text"] {
+    width: 150px;
+    margin-right: 8px;
+    padding: 4px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+button {
+    background-color: #6200ea;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    margin: 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #3700b3;
+}
+
+.game-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.remove-field {
+    background-color: #cf6679;
+}
+
+.remove-field:hover {
+    background-color: #b00020;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th,
+td {
+    border: 1px solid #333;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #1f1b24;
+}
+
+tr:nth-child(even) {
+    background-color: #181818;
+}
+
+.dark-select {
+    width: 150px;
+    margin-right: 8px;
+    padding: 4px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.dark-select:hover {
+    background-color: #2a2a2a;
+}

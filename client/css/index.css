@@ -1,0 +1,89 @@
+   /* --- 暗色模式、Flex 佈局 --- */
+   body {
+       margin: 0;
+       padding: 0;
+       font-family: sans-serif;
+       background-color: #121212;
+       color: #e0e0e0;
+       display: flex;
+       min-height: 100vh;
+   }
+
+   .container {
+       flex: 1;
+       display: flex;
+   }
+
+   /* 左側手風琴選單 */
+   .sidebar {
+       width: 240px;
+       background-color: #1e1e1e;
+       border-right: 1px solid #333;
+       display: flex;
+       flex-direction: column;
+       padding: 10px;
+   }
+
+   .accordion-item {
+       margin-bottom: 8px;
+   }
+
+   .accordion-item button.accordion-header {
+       width: 100%;
+       background-color: transparent;
+       border: none;
+       color: #e0e0e0;
+       text-align: left;
+       padding: 10px;
+       cursor: pointer;
+       font-size: 16px;
+       border-bottom: 1px solid #333;
+       transition: background-color 0.3s;
+   }
+
+   .accordion-item button.accordion-header:hover {
+       background-color: #333;
+   }
+
+   .accordion-content {
+       display: none;
+       /* 預設隱藏 */
+       flex-direction: column;
+       gap: 8px;
+       padding: 8px 0;
+   }
+
+   .accordion-content button {
+       background-color: #6200ea;
+       border: none;
+       color: #fff;
+       padding: 6px 12px;
+       margin: 0;
+       border-radius: 4px;
+       cursor: pointer;
+       font-size: 14px;
+       text-align: left;
+       transition: background-color 0.3s;
+       width: 100%;
+   }
+
+   .accordion-content button:hover {
+       background-color: #3700b3;
+   }
+
+   /* 展開後的手風琴內容顯示 */
+   .accordion-content.show {
+       display: flex;
+   }
+
+   /* 右側主要內容區 */
+   .main-content {
+       flex: 1;
+       padding: 20px;
+   }
+
+   /* 標題風格 */
+   h1 {
+       color: #bb86fc;
+       margin-bottom: 16px;
+   }

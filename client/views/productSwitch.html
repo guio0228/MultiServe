@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product 狀態開關</title>
+
+    <!-- 引用我們的暗色模式 CSS -->
+    <link rel="stylesheet" href="/client/css/dark-theme.css" />
+  </head>
+  <body>
+    <div id="container">
+      <!-- 左側控制區 -->
+      <div id="controls">
+        <h1>Product 狀態開關</h1>
+
+        <!-- 一鍵修改區 -->
+        <div class="bulk-actions">
+          <button class="bulk-update-btn" data-status="1">
+            全部改為 1 (active)
+          </button>
+          <button class="bulk-update-btn" data-status="3">
+            全部改為 3 (system maintenance)
+          </button>
+        </div>
+
+        <!-- 搜尋表單 -->
+        <form id="productForm">
+          <label for="product">Product：</label>
+          <input list="products" id="product" name="product" value="" />
+          <datalist id="products">
+            <option value="all"></option>
+          </datalist>
+
+          <label for="server">Server：</label>
+          <input list="servers" id="server" name="server" value="" />
+          <datalist id="servers">
+            <option value="all"></option>
+          </datalist>
+
+          <label for="status">Status：</label>
+          <input list="statusList" id="status" name="status" value="all" />
+          <datalist id="statusList">
+            <option value="all"></option>
+            <option value="0">suspended</option>
+            <option value="1">active</option>
+            <option value="2">maintenance</option>
+            <option value="3">system maintenance</option>
+          </datalist>
+
+          <button type="submit">搜尋</button>
+        </form>
+      </div>
+
+      <!-- 右側結果區 -->
+      <div id="results">
+        <p id="result"></p>
+      </div>
+    </div>
+
+    <!-- 載入 JS 腳本 -->
+    <script src="/scripts/productSwitch.js"></script>
+  </body>
+</html>

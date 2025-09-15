@@ -1,0 +1,144 @@
+/* 暗色模式與 Flex 佈局，維持人性化與不爆版 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 主要背景與字體顏色 */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212; /* 暗色背景 */
+    color: #e0e0e0;           /* 較亮字體 */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 主要標題配色 */
+h1, h2, h3 {
+    color: #bb86fc;
+    margin: 0 0 16px;
+}
+
+/* 容器：左側控制區＋右側顯示區 */
+#container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    flex: 1;
+}
+
+/* 左側區域（控制、輸入） */
+#controls {
+    flex: 0 0 320px; /* 固定寬度，避免爆版 */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 右側區域（結果或其他內容） */
+#results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: #1e1e1e;
+    border-radius: 6px;
+}
+
+/* 輸入與標籤 */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input[type="text"], select, datalist, button, input[list] {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 6px;
+    font-size: 14px;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+/* 按鈕共用樣式 */
+button {
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border: none;
+    border-radius: 4px;
+}
+
+/* 一鍵修改按鈕 (bulk-actions) */
+.bulk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bulk-update-btn {
+    background-color: #6200ea;
+    color: #ffffff;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+.bulk-update-btn:hover {
+    background-color: #3700b3;
+}
+
+/* 搜尋按鈕 */
+button[type="submit"] {
+    background-color: #03dac5;
+    color: #000;
+    font-weight: bold;
+}
+
+button[type="submit"]:hover {
+    background-color: #00bfa5;
+}
+
+/* 結果文字 */
+#result {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* 表格樣式 (如有需要) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #1f1b24;
+}
+
+tr:nth-child(even) {
+    background-color: #181818;
+}
+
+/* 移除遊戲欄位的按鈕 (僅給第二個頁面參考) */
+.remove-field {
+    background-color: #cf6679;
+}
+
+.remove-field:hover {
+    background-color: #b00020;
+}
+
+.bulk-submit-btn{
+    background-color: #ee6868;
+}

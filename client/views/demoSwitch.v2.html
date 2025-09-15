@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo 狀態開關</title>
+    <link rel="stylesheet" href="/css/dark-theme.css" />
+    <style></style>
+  </head>
+  <body>
+    <div id="container">
+      <div id="controls">
+        <h1>Demo 狀態開關</h1>
+        <form id="filterForm">
+          <label for="currency">Currency：</label>
+          <input list="currencyList" id="currency" />
+          <datalist id="currencyList">
+            <option value=""></option>
+            <option value="PHP">PHP</option>
+          </datalist>
+
+          <label for="server">Server：</label>
+          <input list="serverList" id="server" />
+          <datalist id="serverList"><option value=""></option></datalist>
+
+          <label for="status">Demo：</label>
+          <input list="statusList" id="status" />
+          <datalist id="statusList">
+            <option value=""></option>
+            <option>no</option>
+            <option>yes</option>
+          </datalist>
+
+          <button type="submit">搜尋</button>
+        </form>
+      </div>
+
+      <div id="results">
+        <p id="result"></p>
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Server</th>
+              <th>Demo</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <template id="demoRowTemplate">
+      <tr>
+        <td class="username"></td>
+        <td class="server"></td>
+        <td class="is_test"></td>
+        <td class="action"><button></button></td>
+      </tr>
+    </template>
+
+    <script src="/scripts/demoSwitch.ts"></script>
+  </body>
+</html>

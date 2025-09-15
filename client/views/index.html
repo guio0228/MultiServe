@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>查詢系統</title>
+
+    <link rel="stylesheet" href="/css/index.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- 左側手風琴選單 -->
+
+      <div class="sidebar">
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header">遊戲</button>
+            <div class="accordion-content">
+              <button onclick="location.href='/demoSwitch'">demoSwitch</button>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">產品工具</button>
+            <div class="accordion-content">
+              <button onclick="location.href='/providerSwitch'">
+                providerSwitch
+              </button>
+              <button onclick="location.href='/productSwitch'">
+                productSwitch
+              </button>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">更新全部伺服器</button>
+            <div class="accordion-content">
+              <button onclick="location.href='/'">test</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側主要內容區 -->
+      <div class="main-content">
+        <h1>查詢系統</h1>
+      </div>
+    </div>
+
+    <script>
+      // 手風琴展開/收合效果
+      const headers = document.querySelectorAll(".accordion-header");
+      headers.forEach((header) => {
+        header.addEventListener("click", () => {
+          // 找到同層的內容區塊
+          const content = header.nextElementSibling;
+          // 切換顯示/隱藏
+          content.classList.toggle("show");
+        });
+      });
+    </script>
+  </body>
+</html>
